@@ -40,6 +40,8 @@
                 class="fa-solid fa-house"></i> Home</a></li>
           <li class="nav-item"><a href="https://armory.warmane.com/guild/Blackwing/Icecrown/summary" target="_blank" rel="noopener noreferrer" class="nav-link" id="navArmory"><i
                 class="fa-solid fa-book-skull"></i> Armory</a></li>
+          <li class="nav-item"><a href="announcements.html" class="nav-link" id="navAnnouncements"><i
+                class="fa-solid fa-bullhorn"></i> Announcements</a></li>
           <li class="nav-item"><a href="rules.html" class="nav-link" id="navRules"><i class="fa-solid fa-gavel"></i>
               Rules</a></li>
           <li class="nav-item"><a href="raids.html" class="nav-link" id="navRaids"><i class="fa-solid fa-dungeon"></i>
@@ -132,9 +134,17 @@
           <i class="fa-solid fa-bullhorn"></i> Latest Guild Announcements
         </h2>
 
-        <div class="empty-announcements" style="padding: 2.5rem 1rem; text-align: center; color: var(--text-muted);">
-          <i class="fa-solid fa-scroll" style="font-size: 2rem; color: rgba(229, 185, 79, 0.35); margin-bottom: 0.8rem; display: block;"></i>
-          <p style="margin: 0; font-size: 0.95rem;">No announcements posted yet. Check back soon or visit our Discord for updates.</p>
+        <div id="homeAnnouncementsList">
+          <div class="empty-announcements" style="padding: 2rem 1rem; text-align: center; color: var(--text-muted);">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; color: var(--gold-primary); margin-bottom: 0.65rem; display: block;"></i>
+            <p style="margin: 0; font-size: 0.92rem;">Loading latest announcements...</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <a href="announcements.html" id="viewAllAnnouncementsBtn" class="btn-secondary" style="display: none; width: 100%; justify-content: center;">
+            <i class="fa-solid fa-bullhorn"></i> View All Announcements
+          </a>
         </div>
       </section>
 
@@ -212,6 +222,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/announcements.js"></script>
 </body>
 
 </html>

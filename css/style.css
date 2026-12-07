@@ -637,6 +637,17 @@ input[type="number"] {
   color: var(--text-secondary);
 }
 
+.home-ann-link {
+  color: var(--gold-light);
+  transition: color var(--transition-fast);
+}
+
+.home-ann-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* ==========================================================================
    FOOTER
    ========================================================================== */
