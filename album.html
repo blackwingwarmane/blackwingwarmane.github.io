@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Album | Blackwing</title>
+  <meta name="description" content="Blackwing guild photo album — favorite memories, special raid moments, and shared stories.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Top Bar: Count + Sort Controls */
+    .album-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(229, 185, 79, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 6px;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .album-meta-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .album-meta-count i {
+      color: var(--gold-primary);
+    }
+    .album-meta-count strong {
+      color: var(--gold-light);
+    }
+
+    .album-sort-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .album-sort-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-right: 0.25rem;
+      font-family: var(--font-heading);
+    }
+
+    .album-sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      background: rgba(16, 19, 26, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .album-sort-btn:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-primary);
+    }
+    .album-sort-btn.active {
+      background: rgba(229, 185, 79, 0.2);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(229, 185, 79, 0.22);
+    }
+
+    /* Album Grid & Cards */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .album-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      transition: transform var(--transition-normal), border-color var(--transition-fast), box-shadow var(--transition-normal);
+    }
+    .album-card:hover,
+    .album-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 18px rgba(229, 185, 79, 0.18);
+      outline: none;
+    }
+
+    .album-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #07090d;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .album-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .album-card:hover .album-thumb {
+      transform: scale(1.05);
+    }
+
+    .album-thumb-overlay {
+      position: absolute;
+      bottom: 0.65rem;
+      right: 0.65rem;
+      background: rgba(10, 12, 16, 0.85);
+      border: 1px solid rgba(229, 185, 79, 0.45);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+    .album-card:hover .album-thumb-overlay {
+      opacity: 1;
+    }
+
+    .album-type-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(10, 12, 16, 0.88);
+      border: 1px solid rgba(255, 82, 82, 0.55);
+      color: #ff6b6b;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .album-play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(10, 12, 16, 0.84);
+      border: 2px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      padding-left: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(0, 0, 0, 0.8);
+      transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    }
+    .album-card:hover .album-play-badge {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(229, 185, 79, 0.92);
+      border-color: #ffffff;
+      color: #0b0d12;
+    }
+
+    .album-card-body {
+      padding: 1rem 1.2rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .album-card-meta {
+      margin-bottom: 0.35rem;
+    }
+
+    .album-card-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .album-card-date i {
+      color: var(--gold-primary);
+    }
+
+    .album-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* State Containers */
+    .album-state-container {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: rgba(13, 16, 23, 0.65);
+      border-radius: 6px;
+      border: 1px dashed var(--border-gold);
+      color: var(--text-secondary);
+    }
+    .album-state-icon {
+      font-size: 2.4rem;
+      color: var(--gold-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .album-load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    /* Interactive Lightbox Modal with Prev/Next Arrows & Story */
+    .album-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .album-lightbox-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .album-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      background: rgba(13, 16, 23, 0.98);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95), 0 0 30px rgba(229, 185, 79, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .album-modal-stage {
+      position: relative;
+      background: #06080c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 60vh;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .album-modal-img {
+      display: block;
+      max-width: 100%;
+      max-height: 60vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .album-modal-video-wrap {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 60vh;
+      background: #000000;
+    }
+
+    .album-modal-video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .album-modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 12, 16, 0.88);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+    .album-modal-close:hover {
+      background: rgba(229, 185, 79, 0.25);
+      color: #ffffff;
+    }
+
+    .album-modal-counter {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      z-index: 5;
+      background: rgba(10, 12, 16, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+      font-family: var(--font-heading);
+    }
+
+    .album-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(10, 12, 16, 0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+    .album-nav-arrow:hover {
+      background: rgba(229, 185, 79, 0.28);
+      color: #ffffff;
+      border-color: var(--gold-light);
+    }
+    .album-nav-prev {
+      left: 0.85rem;
+    }
+    .album-nav-next {
+      right: 0.85rem;
+    }
+
+    .album-modal-details {
+      padding: 1.35rem 1.75rem 1.5rem;
+      overflow-y: auto;
+    }
+
+    .album-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .album-modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 0;
+    }
+
+    .album-modal-story {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .album-modal-paragraph {
+      margin: 0 0 0.75rem 0;
+    }
+    .album-modal-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 650px) {
+      .album-modal-details {
+        padding: 1.1rem 1.2rem;
+      }
+      .album-nav-arrow {
+        width: 38px;
+        height: 38px;
+      }
+      .album-modal-stage,
+      .album-modal-img {
+        max-height: 48vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="site-header" id="mainHeader">
+    <div class="nav-container">
+      <a href="index.html" class="guild-brand">
+        <div class="guild-crest"><i class="fa-solid fa-dragon"></i></div>
+        <div class="guild-info-title">
+          <span class="guild-name">BLACKWING</span>
+          <span class="guild-realm">Icecrown &bull; Warmane</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="nav-item"><a href="https://armory.warmane.com/guild/Blackwing/Icecrown/summary" target="_blank" rel="noopener noreferrer" class="nav-link"><i class="fa-solid fa-book-skull"></i> Armory</a></li>
+          <li class="nav-item"><a href="announcements.html" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+          <li class="nav-item"><a href="rules.html" class="nav-link"><i class="fa-solid fa-gavel"></i> Rules</a></li>
+          <li class="nav-item"><a href="raids.html" class="nav-link"><i class="fa-solid fa-dungeon"></i> Raid Info</a></li>
+          <li class="nav-item"><a href="dkp.html" class="nav-link"><i class="fa-solid fa-coins"></i> DKP Ladder</a></li>
+          <li class="nav-item"><a href="progression.html" class="nav-link"><i class="fa-solid fa-trophy"></i> Progression</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="recruitment.html" class="btn-primary">
+          <i class="fa-solid fa-shield-halved"></i> Apply Now
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    <div class="section-header">
+      <span class="section-tag">Guild Memories &bull; Shared Moments</span>
+      <h1 class="section-title">Guild Photo Album</h1>
+      <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.95rem;">
+        Favorite moments, raid nights, and stories shared together under the Blackwing banner. Click any photo to read the full story.
+      </p>
+    </div>
+
+    <!-- Count & Sort Bar -->
+    <div class="album-toolbar">
+      <div class="album-meta-count">
+        <i class="fa-solid fa-camera-retro"></i>
+        <span>Saved Memories: <strong id="metaTotalPhotos">--</strong></span>
+      </div>
+
+      <div class="album-sort-group" role="group" aria-label="Sort photos">
+        <span class="album-sort-label"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort:</span>
+        <button type="button" id="sortNewestBtn" class="album-sort-btn active" aria-pressed="true">
+          <i class="fa-solid fa-clock-rotate-left"></i> Newest First
+        </button>
+        <button type="button" id="sortOldestBtn" class="album-sort-btn" aria-pressed="false">
+          <i class="fa-solid fa-hourglass-start"></i> Oldest First
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="albumLoading" class="album-state-container">
+      <div class="album-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+      <h3 style="color: var(--gold-light); font-family: var(--font-heading); margin-bottom: 0.35rem;">Opening Photo Album...</h3>
+      <p style="margin: 0; font-size: 0.9rem;">Loading guild memories.</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="albumError" class="album-state-container" style="display: none;">
+      <div class="album-state-icon" style="color: #ef5350;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 style="color: #ef9a9a; font-family: var(--font-heading); margin-bottom: 0.4rem;">Unable to Load Photo Album</h3>
+      <p id="albumErrorMessage" style="margin: 0 0 1.1rem 0; font-size: 0.9rem;">Connection error.</p>
+      <button type="button" id="albumRetryBtn" class="btn-primary">
+        <i class="fa-solid fa-arrows-rotate"></i> Try Again
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="albumEmpty" class="album-state-container" style="display: none;">
+      <div class="album-state-icon"><i class="fa-solid fa-images"></i></div>
+      <h3 style="color: var(--gold-light); font-family: var(--font-heading); margin-bottom: 0.35rem;">No Photos Added Yet</h3>
+      <p style="margin: 0; font-size: 0.9rem;">Check back soon for new Blackwing raid memories and screenshots.</p>
+    </div>
+
+    <!-- Thumbnail Grid -->
+    <div id="albumGrid" class="album-grid" style="display: none;"></div>
+
+    <!-- Load More Button -->
+    <div id="albumLoadMoreWrap" class="album-load-more-wrap" style="display: none;">
+      <button type="button" id="albumLoadMoreBtn" class="btn-secondary">
+        <i class="fa-solid fa-chevron-down"></i> Load More Memories (<span id="albumRemainingCount">0</span> remaining)
+      </button>
+    </div>
+  </main>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="albumLightbox" class="album-lightbox-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="album-modal-dialog">
+      <div class="album-modal-stage">
+        <span id="albumModalCounter" class="album-modal-counter">1 / 1</span>
+        <button type="button" id="albumModalClose" class="album-modal-close" aria-label="Close photo">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button type="button" id="albumModalPrev" class="album-nav-arrow album-nav-prev" aria-label="Previous photo">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="albumModalImg" src="" alt="" class="album-modal-img">
+        <div id="albumModalVideoWrap" class="album-modal-video-wrap">
+          <iframe
+            id="albumModalVideo"
+            class="album-modal-video"
+            src=""
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <button type="button" id="albumModalNext" class="album-nav-arrow album-nav-next" aria-label="Next photo">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="album-modal-details">
+        <div class="album-modal-header">
+          <h2 id="albumModalTitle" class="album-modal-title"></h2>
+          <span id="albumModalDate" class="rule-updated-badge"></span>
+        </div>
+        <div id="albumModalStory" class="album-modal-story"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p class="footer-copy">&copy; 2026 Blackwing Guild. Hosted free on GitHub Pages.</p>
+      <p class="footer-disclaimer">
+        World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

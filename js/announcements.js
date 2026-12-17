@@ -69,8 +69,8 @@
     if (!ms) return 'Unknown Date';
     const d = new Date(ms);
     const datePart = d.toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: 'short',
+      day: 'numeric',
+      month: 'long',
       year: 'numeric'
     });
     if (!includeTime) return datePart;
@@ -212,7 +212,7 @@
     function buildCardHtml(item, isNewest) {
       const safeId = escapeHtml(item.id || '');
       const title = escapeHtml(item.title || 'Guild Announcement');
-      const dateLabel = escapeHtml(formatDate(item.date, true));
+      const dateLabel = escapeHtml(formatDate(item.date, false));
       const bodyHtml = formatAnnouncementText(item.text || '');
       const images = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
 
@@ -237,8 +237,8 @@
         '<article class="content-panel ann-card" id="ann-' + safeId + '">' +
         '<header class="ann-card-header">' +
         '<div class="ann-meta-row">' +
-        '<span class="ann-date-badge"><i class="fa-regular fa-calendar-days"></i> ' + dateLabel + '</span>' +
         (isNewest ? '<span class="ann-latest-badge"><i class="fa-solid fa-bolt"></i> Latest</span>' : '') +
+        '<span class="rule-updated-badge ann-date-right"><i class="fa-regular fa-calendar-check"></i> <strong>' + dateLabel + '</strong></span>' +
         '</div>' +
         '<h2 class="ann-card-title">' + title + '</h2>' +
         '</header>' +

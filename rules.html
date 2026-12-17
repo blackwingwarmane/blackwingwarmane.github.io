@@ -179,7 +179,10 @@
 
     <!-- BLOCK 1: SERVER & GUILD RULES -->
     <section class="content-panel" style="margin-bottom: 2.2rem;">
-      <h2 class="panel-title"><i class="fa-solid fa-scale-balanced"></i> 1. Server &amp; Guild Rules</h2>
+      <div class="rule-panel-header">
+        <h2 class="panel-title"><i class="fa-solid fa-scale-balanced"></i> 1. Server &amp; Guild Rules</h2>
+        <span class="rule-updated-badge"><i class="fa-regular fa-calendar-check"></i> Last Updated: <strong>17 December 2026</strong></span>
+      </div>
       <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.98rem; line-height: 1.7;">
         Hello! Here are the forbidden things and foundational rules on the <strong>&lt;Blackwing&gt;</strong> server that we expect all members to follow to keep this quiet, peaceful corner enjoyable for everyone. Welcome to <strong>&lt;Blackwing&gt;</strong>!
       </p>
@@ -275,7 +278,10 @@
 
     <!-- BLOCK 2: RANK RULES -->
     <section class="content-panel" style="margin-bottom: 2.2rem;">
-      <h2 class="panel-title"><i class="fa-solid fa-sitemap"></i> 2. Rank Hierarchy &amp; Advancement Rules</h2>
+      <div class="rule-panel-header">
+        <h2 class="panel-title"><i class="fa-solid fa-sitemap"></i> 2. Rank Hierarchy &amp; Advancement Rules</h2>
+        <span class="rule-updated-badge"><i class="fa-regular fa-calendar-check"></i> Last Updated: <strong>17 December 2026</strong></span>
+      </div>
       <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.98rem; line-height: 1.7;">
         Ranks define raid spot priority, access to exclusive guild guides, shard gathering privileges, and administrative responsibilities.
         Promotions are reviewed every <strong>2 weeks</strong>, and demotions are reviewed <strong>monthly</strong> by the Officer Council.
@@ -542,16 +548,14 @@
 
     <!-- BLOCK 3: DKP RULES -->
     <section class="content-panel" style="margin-bottom: 2rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+      <div class="rule-panel-header">
         <div>
-          <h2 class="panel-title" style="margin-bottom: 0.25rem; border-bottom: none; padding-bottom: 0;">
+          <h2 class="panel-title">
             <i class="fa-solid fa-coins"></i> 3. Guild DKP &amp; Loot Rules
           </h2>
           <span style="color: var(--text-muted); font-size: 0.85rem;">Official Guidelines for 25-Man ICC &amp; Ruby Sanctum Raids</span>
         </div>
-        <a href="dkp.html" class="btn-primary">
-          <i class="fa-solid fa-table-list"></i> Open DKP Ladder Table
-        </a>
+        <span class="rule-updated-badge"><i class="fa-regular fa-calendar-check"></i> Last Updated: <strong>17 December 2026</strong></span>
       </div>
 
       <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.98rem; line-height: 1.7;">
@@ -559,42 +563,48 @@
         Read the official guidelines below regarding bidding mechanics, boss point yields, penalties, and the 10,000 DKP cap.
       </p>
 
-      <!-- 3.1 Core Rules & Updates -->
+      <!-- 3.1 Core Rules, Bonuses & In-Game DKP Commands -->
       <h3 style="color: var(--gold-light); font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-        <i class="fa-solid fa-shield-halved" style="color: var(--gold-primary);"></i> 3.1 Core Rules &amp; Updates
+        <i class="fa-solid fa-shield-halved" style="color: var(--gold-primary);"></i> 3.1 Core Rules, Bonuses &amp; In-Game DKP Commands
       </h3>
 
       <div class="accordion-wrapper" style="margin-bottom: 2rem;">
-        <!-- Account-Wide DKP -->
+        <!-- Account-Wide DKP & Bonuses -->
         <div class="accordion-item active">
           <div style="padding: 1.1rem 1.4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; border-bottom: 1px solid rgba(212, 175, 55, 0.15);">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <span class="bonus-tag"><i class="fa-solid fa-users"></i> Account-Wide</span>
-              <strong style="color: var(--gold-light); font-family: var(--font-heading);">Shared DKP Pool Across All Characters</strong>
-            </div>
-            <span style="color: var(--gold-light); font-size: 0.85rem;"><code class="code-pill">?main &lt;MainName&gt;</code></span>
-          </div>
-          <div style="padding: 1rem 1.4rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
-            All mains and alts share a single unified DKP pool. Inform a Raid Leader before raiding on an alt for the first time.
-            Link your alt to your main anytime in Discord using the command: <code class="code-pill">?main &lt;MainCharacterName&gt;</code>.
-          </div>
-        </div>
-
-        <!-- Checking DKP & Bonuses -->
-        <div class="accordion-item active">
-          <div style="padding: 1.1rem 1.4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; border-bottom: 1px solid rgba(212, 175, 55, 0.15);">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <span class="bonus-tag"><i class="fa-solid fa-gift"></i> Bonuses</span>
-              <strong style="color: var(--gold-light); font-family: var(--font-heading);">Checking Balance &amp; Starter Grants</strong>
+              <span class="bonus-tag"><i class="fa-solid fa-gift"></i> Core &amp; Bonuses</span>
+              <strong style="color: var(--gold-light); font-family: var(--font-heading);">Account-Wide Pool, Starter Grants &amp; Spec Changes</strong>
             </div>
             <span style="color: #00e676; font-size: 0.85rem; font-weight: 700;">+50 DKP Starter &bull; +50 DKP Tank/Healer</span>
           </div>
           <div style="padding: 1rem 1.4rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
             <ul style="margin: 0; padding-left: 1.2rem; list-style-type: disc;">
-              <li><strong>Checking DKP:</strong> Check your current balance anytime via your in-game <strong>Officer Note</strong> or on Discord by typing <code class="code-pill">?dkp</code>.</li>
-              <li><strong>Welcome Bonus:</strong> New raiders receive an automatic starter grant of <strong style="color: #00e676;">+50 DKP</strong> upon joining.</li>
-              <li><strong>Role Bonus:</strong> Dedicated <strong>Tanks and Healers</strong> receive an extra <strong style="color: #00e676;">+50 DKP</strong> role bonus.</li>
-              <li><strong>Main Spec Changes:</strong> Any permanent or temporary Main Spec adjustments must be declared in the designated Discord channel <em>before</em> the raid starts.</li>
+              <li><strong>Welcome Bonus:</strong> New raiders receive <strong style="color: #00e676;">+50 DKP</strong> automatically.</li>
+              <li><strong>Role Bonus:</strong> Tanks and Healers receive an extra <strong style="color: #00e676;">+50 DKP</strong> role bonus.</li>
+              <li><strong>Main Spec Changes:</strong> Must be declared in the designated Discord channel <em>before</em> the raid starts.</li>
+              <li><strong>Account-Wide DKP (Mains &amp; Alts):</strong> All your characters share a single DKP pool. If you are raiding on an alt for the first time, inform a Raid Leader and link it to your main character before the raid starts.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- In-Game DKP Commands -->
+        <div class="accordion-item active">
+          <div style="padding: 1.1rem 1.4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; border-bottom: 1px solid rgba(212, 175, 55, 0.15);">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="bonus-tag" style="background: rgba(100,181,246,0.12); border-color: rgba(100,181,246,0.35); color: #90caf9;"><i class="fa-solid fa-terminal"></i> In-Game Commands</span>
+              <strong style="color: var(--gold-light); font-family: var(--font-heading);">Whisper Commands &amp; Checking Your DKP</strong>
+            </div>
+            <span style="color: var(--gold-light); font-size: 0.85rem;"><code class="code-pill">/w [OfficerName] ?dkp</code></span>
+          </div>
+          <div style="padding: 1rem 1.4rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+            <p style="margin: 0 0 0.75rem 0;">
+              During every raid, one officer is assigned to handle loot and DKP. You can check your balance via your <strong>Officer Note</strong> in the guild roster, or by whispering (<code class="code-pill">/w</code>) that officer directly with the commands below (replace <code class="code-pill">[OfficerName]</code> with their in-game name):
+            </p>
+            <ul style="margin: 0; padding-left: 1.2rem; list-style-type: disc;">
+              <li><code class="code-pill">/w [OfficerName] ?main [MainCharacterName]</code> &mdash; Links your alt to your main character's DKP pool.</li>
+              <li><code class="code-pill">/w [OfficerName] ?unlink</code> &mdash; Unlinks your current character from your main DKP pool.</li>
+              <li><code class="code-pill">/w [OfficerName] ?dkp</code> &mdash; Checks your current DKP balance.</li>
             </ul>
           </div>
         </div>
@@ -604,9 +614,12 @@
       <h3 style="color: var(--gold-light); font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
         <i class="fa-solid fa-gavel" style="color: #64b5f6;"></i> 3.2 Loot Distribution &amp; Minimum DKP Bids
       </h3>
-      <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.25rem;">
-        All <strong>Heroic loot</strong>, <strong>Heroic Marks</strong>, and <strong>ICC Normal Trinkets (PP / Sindragosa)</strong> are distributed exclusively via DKP bidding.
-        Non-trinket Normal mode items are distributed via standard <code class="code-pill">/roll</code>.
+      <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;">
+        <strong>Heroic Raids &amp; Trinkets (DKP Only):</strong> ALL Heroic loot and ICC Normal Trinkets (PP / Sindragosa) are distributed exclusively via DKP bidding. No standard <code class="code-pill">/roll</code>.
+        Normal mode items (excluding trinkets) are distributed via standard <code class="code-pill">/roll</code> instead of DKP bidding.
+      </p>
+      <p style="color: #90caf9; font-size: 0.9rem; margin-bottom: 1.25rem; background: rgba(100,181,246,0.08); border-left: 3px solid #64b5f6; padding: 0.65rem 1rem; border-radius: 4px;">
+        <i class="fa-solid fa-circle-info"></i> <strong>Off-Spec Rule:</strong> If only one person needs an item for OS, it can be taken for <strong style="color: var(--gold-light);">5 DKP</strong> only.
       </p>
 
       <div class="rules-table-container">
@@ -624,64 +637,64 @@
             <tr>
               <td><strong style="color: #ff5252;">ICC Normal Trinkets</strong> (PP / Sindragosa)</td>
               <td>Icecrown Citadel 25 Normal</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">250 DKP</td>
-              <td style="text-align: center; color: #64b5f6;">100 DKP</td>
+              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">100 DKP</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong style="color: #ff5252;">ICC Heroic Trinkets</strong></td>
               <td>Icecrown Citadel 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">500 DKP</td>
-              <td style="text-align: center; color: #64b5f6;">150 DKP</td>
+              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">300 DKP</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong style="color: #ff7043;">RS Normal Trinket</strong></td>
               <td>Ruby Sanctum 25 Normal</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">250 DKP</td>
-              <td style="text-align: center; color: #64b5f6;">100 DKP</td>
+              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">100 DKP</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong style="color: #ff7043;">RS Heroic Trinket</strong></td>
               <td>Ruby Sanctum 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">700 DKP</td>
-              <td style="text-align: center; color: #64b5f6;">300 DKP</td>
+              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">500 DKP</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong style="color: #ffd700;">LK Heroic Weapon</strong></td>
               <td>The Lich King 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">700 DKP</td>
-              <td style="text-align: center; color: #64b5f6;">200 DKP</td>
+              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">500 DKP</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong style="color: #ba68c8;">Heroic Marks</strong> (Conq / Prot / Vanq)</td>
               <td>ICC 25 Heroic Bosses</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">500 DKP</td>
-              <td style="text-align: center; color: #64b5f6;">50 DKP</td>
+              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">300 DKP</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong>All Other Heroic Gear</strong></td>
               <td>ICC 25 HC &bull; RS 25 HC</td>
               <td style="text-align: center; font-weight: 700; color: var(--gold-light);">Standard Min</td>
-              <td style="text-align: center; color: #64b5f6;">Standard Min</td>
+              <td style="text-align: center; font-weight: 600; color: #64b5f6;">5 DKP</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(229,185,79,0.15); border-color: var(--gold-primary); color: var(--gold-light);">DKP Bidding</span></td>
             </tr>
             <tr>
               <td><strong>Normal Mode Items</strong> (Non-Trinket)</td>
               <td>ICC 25 NM &bull; RS 25 NM</td>
-              <td style="text-align: center; color: var(--text-muted);">—</td>
-              <td style="text-align: center; color: var(--text-muted);">—</td>
+              <td style="text-align: center; color: var(--text-muted);">&mdash;</td>
+              <td style="text-align: center; color: var(--text-muted);">&mdash;</td>
               <td style="text-align: right;"><span class="bonus-tag" style="background: rgba(100,181,246,0.12); border-color: rgba(100,181,246,0.35); color: #90caf9;">Standard /roll</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- 3.3 Bidding Rules, Increments & Commands -->
+      <!-- 3.3 Bidding Rules & Commands -->
       <h3 style="color: var(--gold-light); font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
         <i class="fa-solid fa-stopwatch" style="color: #ffab40;"></i> 3.3 Bidding Rules &amp; Commands
       </h3>
@@ -693,131 +706,126 @@
             <i class="fa-solid fa-hourglass-half" style="color: var(--gold-primary);"></i> Auction Mechanics &amp; Ties
           </h4>
           <ul style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; padding-left: 1.2rem; margin: 0;">
-            <li><strong>Auction Timer:</strong> A 10-second countdown begins once bidding slows down. Any valid higher bid resets the timer.</li>
-            <li><strong>Ties:</strong> The <em>first submitted bid</em> holds priority. Matching an existing highest bid will not overtake the lead.</li>
+            <li><strong>Auction Timer:</strong> A 10-second countdown begins once new bids slow down. Any higher bid resets the timer.</li>
+            <li><strong>Ties:</strong> First submitted bid holds priority. Matching the current highest bid will not overtake the lead.</li>
             <li><strong>Bid Commands:</strong>
               <div style="margin-top: 0.35rem;">
-                <code class="code-pill">X</code> — Bids a specific number (e.g. <code class="code-pill">150</code>).<br>
-                <code class="code-pill">all</code> / <code class="code-pill">max</code> / <code class="code-pill">all in</code> — Bids your entire DKP pool. Bypasses standard increments, but must exceed the current high bid by at least <strong style="color: #00e676;">+5 DKP</strong>.
+                <code class="code-pill">X</code> &mdash; Bids a specific number (e.g. <code class="code-pill">150</code>).<br>
+                <code class="code-pill">all</code> / <code class="code-pill">max</code> / <code class="code-pill">all in</code> &mdash; Bids your total DKP. Ignores standard increments, but must exceed the current highest bid by at least <strong style="color: #00e676;">+5 DKP</strong>.
               </div>
             </li>
           </ul>
         </div>
 
         <!-- Minimum Bid Increments -->
-        <div style="background: rgba(13, 16, 23, 0.7); border: 1px solid var(--border-gold); padding: 1.25rem; border-radius: 6px;">
-          <h4 style="color: var(--gold-light); font-family: var(--font-heading); font-size: 1rem; margin-bottom: 0.75rem;">
-            <i class="fa-solid fa-arrow-up-right-dots" style="color: #00e676;"></i> Minimum Bid Increments
-          </h4>
-          <div class="rules-table-container" style="margin-bottom: 0;">
-            <table class="rules-table">
-              <thead>
-                <tr>
-                  <th>Current High Bid Range</th>
-                  <th style="text-align: right;">Minimum Increase</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>5 – 499 DKP</td>
-                  <td style="text-align: right; font-weight: 700; color: #00e676;">+50 DKP</td>
-                </tr>
-                <tr>
-                  <td>500 – 999 DKP</td>
-                  <td style="text-align: right; font-weight: 700; color: #00e676;">+100 DKP</td>
-                </tr>
-                <tr>
-                  <td>1,000 – 1,999 DKP</td>
-                  <td style="text-align: right; font-weight: 700; color: #00e676;">+200 DKP</td>
-                </tr>
-                <tr>
-                  <td>2,000+ DKP</td>
-                  <td style="text-align: right; font-weight: 700; color: #00e676;">+300 DKP</td>
-                </tr>
-              </tbody>
-            </table>
+        <div style="background: rgba(13, 16, 23, 0.7); border: 1px solid var(--border-gold); padding: 1.25rem; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h4 style="color: var(--gold-light); font-family: var(--font-heading); font-size: 1rem; margin-bottom: 0.75rem;">
+              <i class="fa-solid fa-arrow-up-right-dots" style="color: #00e676;"></i> Minimum Bid Increments
+            </h4>
+            <div style="background: rgba(229, 185, 79, 0.08); border: 1px solid rgba(229, 185, 79, 0.35); border-radius: 6px; padding: 1.15rem; text-align: center; margin-top: 0.5rem;">
+              <div style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--gold-light); letter-spacing: 1px; margin-bottom: 0.4rem;">
+                NO CIGANY BIDS
+              </div>
+              <p style="margin: 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6;">
+                No tiered increment chart &mdash; keep your bids fair and meaningful (no tiny troll increments).
+              </p>
+            </div>
           </div>
+          <p style="margin: 0.85rem 0 0 0; color: var(--text-muted); font-size: 0.82rem;">
+            *Using <code class="code-pill">all</code> / <code class="code-pill">max</code> / <code class="code-pill">all in</code> still requires beating the current high bid by at least <strong style="color: #00e676;">+5 DKP</strong>.
+          </p>
         </div>
       </div>
 
-      <!-- 3.4 Earning DKP (Boss Rewards) -->
+      <!-- 3.4 Earning DKP (Boss Rewards & Performance Bonuses) -->
       <h3 style="color: var(--gold-light); font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-        <i class="fa-solid fa-trophy" style="color: var(--gold-primary);"></i> 3.4 Earning DKP: Boss Kill Rewards &amp; First Kills
+        <i class="fa-solid fa-trophy" style="color: var(--gold-primary);"></i> 3.4 Earning DKP: Boss Kill Rewards &amp; Raid Bonuses
       </h3>
       <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.25rem;">
-        DKP points are rewarded per completed encounter and progression achievement across 25-man raid schedules (Wednesday, Friday, Monday):
+        DKP points are awarded per raid tier, heroic boss kill, and individual raid performance milestones:
       </p>
 
-      <div class="rules-table-container">
-        <table class="rules-table">
-          <thead>
-            <tr>
-              <th>Raid &amp; Boss Encounter</th>
-              <th>Difficulty Tier</th>
-              <th style="text-align: center;">Standard Kill Reward</th>
-              <th style="text-align: center; color: var(--gold-light);">1st Kill Bonus</th>
-              <th style="text-align: right;">Raid Days</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Full Normal Raid</strong></td>
-              <td>ICC 25 Normal</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">100 DKP</td>
-              <td style="text-align: center; color: var(--text-muted);">&mdash;</td>
-              <td style="text-align: right; color: var(--text-secondary);">Wed / Fri / Mon</td>
-            </tr>
-            <tr>
-              <td><strong>8 / 12 Heroic Clear</strong></td>
-              <td>ICC 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">250 DKP</td>
-              <td style="text-align: center; color: var(--text-muted);">&mdash;</td>
-              <td style="text-align: right; color: var(--text-secondary);">Main Progression</td>
-            </tr>
-            <tr>
-              <td><strong>Lady Deathwhisper (LDW)</strong></td>
-              <td>ICC 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">75 DKP</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">150 DKP</td>
-              <td style="text-align: right; color: var(--text-secondary);">Wed / Fri</td>
-            </tr>
-            <tr>
-              <td><strong>Professor Putricide (PP)</strong></td>
-              <td>ICC 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">50 DKP</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">100 DKP</td>
-              <td style="text-align: right; color: var(--text-secondary);">Wed / Fri / Mon</td>
-            </tr>
-            <tr>
-              <td><strong>Sindragosa</strong></td>
-              <td>ICC 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">75 DKP</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">150 DKP</td>
-              <td style="text-align: right; color: var(--text-secondary);">Wed / Fri</td>
-            </tr>
-            <tr>
-              <td><strong>The Lich King (LK)</strong></td>
-              <td>ICC 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">150 DKP</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">250 DKP</td>
-              <td style="text-align: right; color: var(--text-secondary);">Wed (Progression)</td>
-            </tr>
-            <tr>
-              <td><strong>Halion (Ruby Sanctum)</strong></td>
-              <td>RS 25 Normal</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">100 DKP</td>
-              <td style="text-align: center; color: var(--text-muted);">&mdash;</td>
-              <td style="text-align: right; color: var(--text-secondary);">Weekly Clear</td>
-            </tr>
-            <tr>
-              <td><strong>Halion (Ruby Sanctum)</strong></td>
-              <td>RS 25 Heroic</td>
-              <td style="text-align: center; font-weight: 700; color: #00e676;">300 DKP</td>
-              <td style="text-align: center; font-weight: 700; color: var(--gold-light);">450 DKP</td>
-              <td style="text-align: right; color: var(--text-secondary);">Heroic Clear</td>
-            </tr>
-          </tbody>
-        </table>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem;">
+        <!-- Boss Kill Rewards Table -->
+        <div class="rules-table-container" style="margin-bottom: 0;">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Raid &amp; Bosses</th>
+                <th style="text-align: right; color: var(--gold-light);">DKP Reward</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Normal</strong> (ICC 25 NM)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">100 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>8/12 (HC)</strong> (ICC 25 Heroic)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">250 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>LDW (HC)</strong> (Lady Deathwhisper)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">75 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>PP (HC)</strong> (Professor Putricide)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">50 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>Sindy (HC)</strong> (Sindragosa)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">75 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>LK (HC)</strong> (The Lich King)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">150 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>(RS)</strong> (Ruby Sanctum NM)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">100 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>(RS) (HC)</strong> (Ruby Sanctum HC)</td>
+                <td style="text-align: right; font-weight: 700; color: #00e676;">300 DKP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Performance & Role Bonuses Table -->
+        <div class="rules-table-container" style="margin-bottom: 0;">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Performance &amp; Role Bonus</th>
+                <th style="text-align: right; color: var(--gold-light);">DKP Bonus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tanking &amp; Healing</strong></td>
+                <td style="text-align: right; font-weight: 700; color: var(--gold-light);">+50 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>15+ Pots in Raid</strong></td>
+                <td style="text-align: right; font-weight: 700; color: var(--gold-light);">+30 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>Raid Top DMG (M&amp;R)</strong> <span style="color: var(--text-muted); font-size: 0.8rem;">(Melee &amp; Ranged)</span></td>
+                <td style="text-align: right; font-weight: 700; color: var(--gold-light);">+30 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>Ooze Top DMG (M&amp;R)</strong> <span style="color: var(--text-muted); font-size: 0.8rem;">(Melee &amp; Ranged)</span></td>
+                <td style="text-align: right; font-weight: 700; color: var(--gold-light);">+20 DKP</td>
+              </tr>
+              <tr>
+                <td><strong>2 Mages GS Bonus</strong></td>
+                <td style="text-align: right; font-weight: 700; color: var(--gold-light);">+20 DKP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- 3.5 Bench & Penalties -->

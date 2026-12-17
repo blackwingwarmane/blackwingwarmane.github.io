@@ -1,0 +1,29 @@
+{
+  "albumTitle": "Blackwing Guild Photo Album",
+  "photos": [
+    {
+      "id": "sample-1",
+      "title": "Sample: Frozen Citadel Victory",
+      "date": "2026-12-17",
+      "image": "assets/images/hero-banner.jpg",
+      "shortDesc": "A sample raid memory card — replace with your favorite Blackwing screenshot.",
+      "fullDesc": "This is a sample entry to preview the Guild Photo Album layout.\n\nWhen visitors click a thumbnail, the full screenshot opens here alongside the complete story, raid banter, or memorable moment behind the picture. You can navigate between photos using the left/right arrows or keyboard arrow keys."
+    },
+    {
+      "id": "sample-2",
+      "title": "Sample: Core Roster Gathering",
+      "date": "2026-11-22",
+      "image": "assets/images/hero-banner-2.jpg",
+      "shortDesc": "Pre-pull buffs, ready checks, and calm comms before entering the citadel.",
+      "fullDesc": "Every memorable raid night starts with everyone lined up, flasks ticking, and Discord full of laughs before the countdown begins.\n\nYou can manage these entries directly in data/gallery.json or connect this page to your Discord -> Cloudflare Worker pipeline whenever you're ready."
+    },
+    {
+      "id": "sample-3",
+      "title": "Sample: Northrend Campaign Begins",
+      "date": "2026-10-15",
+      "image": "assets/images/page-bg.jpg",
+      "shortDesc": "Early guild nights marching together through Icecrown.",
+      "fullDesc": "Looking back at where our Icecrown progression journey started under the Blackwing banner.\n\nSwitch the sort order at the top between Newest First and Oldest First to relive guild milestones chronologically."
+    }
+  ]
+}
